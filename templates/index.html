@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Take our personality test to discover if you're more introverted or extroverted using advanced machine learning models">
     <title>Personality Prediction - Introvert or Extrovert Test</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -154,7 +153,11 @@
             <p>Our scientifically-validated assessment analyzes your social behavior patterns to determine where you fall on the introversion-extroversion spectrum. Using advanced machine learning models, we provide accurate insights into your personality traits.</p>
             
             <div class="btn-container">
-                <a href="/home" class="start-btn btn-rf">Take the Personality Test</a>
+                <a href="/home" class="start-btn btn-rf">Take the Personality Test (RF)</a>
+            </div>
+
+             <div class="btn-container">
+                <a href="/home-svm" class="start-btn btn-rf">Take the Personality Test (SVM)</a>
             </div>
             
             <p class="small-text">

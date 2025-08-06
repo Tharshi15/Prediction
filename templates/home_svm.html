@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personality Prediction</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            background-image: url('../static/bg2.jpg');
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .info-text {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Personality Prediction</h1>
+        <p>Answer the following questions to predict whether you're an Extrovert or Introvert.</p>
+        
+        <form action="/predict-svm" method="POST">
+            <div class="form-group">
+                <label for="time_alone">Time Spent Alone (hours per day):</label>
+                <input type="number" id="time_alone" name="time_alone" min="0" max="24" step="0.5" required>
+                <p class="info-text">Average time you spend alone each day (0-24 hours)</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="stage_fear">Do you experience stage fear?</label>
+                <select id="stage_fear" name="stage_fear" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="social_events">Social Event Attendance (per month):</label>
+                <input type="number" id="social_events" name="social_events" min="0" max="30" required>
+                <p class="info-text">Number of social events you attend each month</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="going_outside">Going Outside (times per week):</label>
+                <input type="number" id="going_outside" name="going_outside" min="0" max="30" required>
+                <p class="info-text">How often you go outside for social activities each week</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="drained">Do you feel drained after socializing?</label>
+                <select id="drained" name="drained" required>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="friends">Friends Circle Size:</label>
+                <input type="number" id="friends" name="friends" min="0" max="100" required>
+                <p class="info-text">Approximate number of friends in your social circle</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="post_freq">Social Media Post Frequency (per week):</label>
+                <input type="number" id="post_freq" name="post_freq" min="0" max="100" required>
+                <p class="info-text">How often you post on social media each week</p>
+            </div>
+            
+            <button type="submit">Predict Personality</button>
+        </form>
+    </div>
+</body>
+</html>

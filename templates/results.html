@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .result-box {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            background-color: #f8f9fa;
+        }
+        .extrovert {
+            border-left: 5px solid #3498db;
+        }
+        .introvert {
+            border-left: 5px solid #e74c3c;
+        }
+        .prediction {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .confidence {
+            font-size: 18px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        .probabilities {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+        .prob-box {
+            padding: 15px;
+            border-radius: 5px;
+            width: 45%;
+        }
+        .ext-prob {
+            background-color: #e3f2fd;
+        }
+        .int-prob {
+            background-color: #ffebee;
+        }
+        .prob-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+        
+       <div class="result-box {% if result.prediction == 'Extrovert' %}extrovert{% else %}introvert{% endif %}">
+    <div class="prediction">
+        Your personality type is: <span style="color: {% if result.prediction == 'Extrovert' %}#3498db{% else %}#e74c3c{% endif %}">{{ result.prediction }}</span>
+    </div>
+    <div class="confidence">
+        Confidence: {{ result.confidence }}%  
+    </div>
+</div>
+        
+    
+        
+        <a href="/" class="btn">Try Another Prediction</a>
+    </div>
+</body>
+</html>
